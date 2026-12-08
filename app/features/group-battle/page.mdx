@@ -1,0 +1,102 @@
+# Group Battle
+
+import { Callout, Steps } from 'nextra/components'
+
+Every month, all interserv groups compete in a cross-server **Group Battle**. Groups earn points by chatting, and members can vote for Orax to boost their group. Use [`/battle`](/commands/battle) to see the leaderboard.
+
+## How It Works
+
+- Each relayed message of **at least 4 words** earns your group points.
+- The more **different people** take part, the bigger your group's bonus.
+- **Votes** for Orax temporarily boost the points your group earns.
+- Scores reset on the **1st of every month (UTC)**, so every group gets a fresh chance.
+
+The leaderboard shows the **top 10 groups** with their name and score. A ⚡ next to a group means it currently has an active vote boost.
+
+## Anti-Spam Rules
+
+The goal is to reward real conversations between servers, not raw volume. These rules make sure spam or flooding can't win a group the battle:
+
+| Rule | Details |
+|---|---|
+| Minimum length | A message must contain **at least 4 words**. Links, mentions and emojis don't count as words, so a lone "ok", "lol" or emoji earns nothing |
+| Rate limit | Only **4 messages per person per minute** are counted, across all groups. Extra messages are still relayed, they just don't score |
+| Bots & webhooks | Messages from bots and webhooks are ignored |
+| Diversity bonus | The bonus grows slowly (logarithmically) with the number of unique authors, so a small, very active group can't win on its own |
+| Temporary groups | Temporary groups created by [`/call`](/features/calls) don't take part |
+
+<Callout type="info">
+  Messages that don't meet these rules are ignored silently — they are still relayed normally across the group.
+</Callout>
+
+## Scoring Formula
+
+Each counted message earns:
+
+```
+message points = 1 × (1 + 0.1 × V + 0.1 × F)
+```
+
+- **V** — number of active vote boosts on the group when the message is sent (each lasts 12h, they stack)
+- **F** — `1` if the author writes from Fluxer and has voted on Fluxerlist, otherwise `0`
+
+A group's season score is:
+
+```
+score = P × (1 + 0.1 × log2(A))
+```
+
+- **P** — sum of the group's message points for the month
+- **A** — number of unique authors in the group this month (minimum 1). The same person writing from Discord and from Fluxer counts as 2 authors
+
+| Unique authors | Diversity bonus |
+|---|---|
+| 1 | +0% |
+| 2 | +10% |
+| 8 | +30% |
+| 32 | +50% |
+
+**Example:** 650 counted messages, 100 of them sent during one vote boost, with 6 unique authors:
+
+- P = 550 × 1 + 100 × 1.1 = 660
+- score = 660 × (1 + 0.1 × log2(6)) ≈ 660 × 1.258 ≈ **830 pts**
+
+<Callout type="info">
+  The **Total bonus** shown in `/battle` combines both bonuses multiplicatively, e.g. 8 authors (+30%) and 2 active votes (+20%) give 1.30 × 1.20 = **+56%**. Vote boosts only apply to messages sent while they are active — they don't change points already earned.
+</Callout>
+
+## Boosting Your Group with Votes
+
+### Discord (Top.gg & Botillon)
+
+Each vote for Orax gives your group **+10% points for 12 hours**. Votes on different sites stack: voting on both Top.gg and Botillon gives **+20%**.
+
+<Steps>
+
+### Run `/battle` in a linked channel
+
+Use [`/battle`](/commands/battle) in a channel linked to the group you want to boost.
+
+### Click "Vote (+10%)"
+
+This links your votes for the **next hour** to this group, and shows the vote links. Any vote you already cast in the last 12 hours is applied right away.
+
+### Vote
+
+Vote on [Top.gg](https://top.gg/bot/812298057470967858/vote) and/or Botillon. The boost activates automatically once the vote is received (Botillon votes can take a few minutes to be detected).
+
+</Steps>
+
+The boost lasts **12 hours from the time you voted**. The same vote also counts for [Orax Plus](/premium/vote) as usual.
+
+### Fluxer (Fluxerlist)
+
+On Fluxer, a [Fluxerlist](https://fluxerlist.com/bots/orax) vote gives a **permanent +10%** on **your own messages** sent from Fluxer (it doesn't boost the whole group).
+
+Run `/battle vote` after voting: Orax checks your Fluxerlist vote and activates the bonus. If you already used your Fluxerlist vote for [Orax Plus](/premium/vote), the bonus is already active.
+
+## Seasons
+
+- A season is a calendar month in **UTC**.
+- Scores reset automatically on the 1st of each month.
+- Use `/battle season: Previous month` (or `/battle previous` on Fluxer) to see last month's final standings.

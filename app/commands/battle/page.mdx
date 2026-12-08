@@ -1,0 +1,48 @@
+# /battle
+
+import { Callout } from 'nextra/components'
+
+Shows the monthly [Group Battle](/features/group-battle) leaderboard and lets you boost your group with votes.
+
+## Usage
+
+```
+/battle [season: Current month | Previous month]
+```
+
+On Fluxer, use text commands:
+
+| Command | Effect |
+|---|---|
+| `/battle` | Show the current leaderboard |
+| `/battle previous` | Show last month's leaderboard |
+| `/battle details` | Explain how points are calculated |
+| `/battle vote` | Check your Fluxerlist vote and see your active boosts |
+
+## What It Shows
+
+- The **top 10 groups** of the season with their score. A ⚡ marks groups with an active vote boost.
+- When used in a linked channel, **your group's** rank, score and **total bonus** (diversity + votes).
+- When the season ends.
+
+## Buttons
+
+| Button | Effect |
+|---|---|
+| **Vote (+10%)** | Links your votes for the next hour to the group of this channel and shows the vote links (only in a linked channel, during the current season) |
+| **How points work** | Explains the scoring rules, the anti-spam limits, and your group's point breakdown |
+
+<Callout type="info">
+  The reply is only visible to you on Discord. On Fluxer, replies are posted in the channel.
+</Callout>
+
+## Permissions
+
+| Action | Who |
+|---|---|
+| View the leaderboard / details | Everyone |
+| Boost a group with votes | Everyone, from a channel linked to that group |
+
+<Callout type="warning">
+  `/battle` is available on Discord and Fluxer. It is not available on Telegram, but messages sent from Telegram still earn points.
+</Callout>

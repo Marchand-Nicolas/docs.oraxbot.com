@@ -10,5 +10,6 @@ export default {
   'voice-channels': 'Voice Channels',
   'auto-translate': 'Auto Translate',
   'giveaways': 'Giveaways',
-  'calls': 'Random Calls'
+  'calls': 'Random Calls',
+  'group-battle': 'Group Battle'
 }
