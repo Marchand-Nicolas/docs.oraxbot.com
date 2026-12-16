@@ -1,8 +1,22 @@
-# Fluxer
+---
+title: "Fluxer Discord Bridge: Connect Your Channels"
+description: "Link Fluxer channels to Discord with Orax. Set up a two-way bridge, test messages from both servers and check webhook permissions if messages are missing."
+alternates:
+  canonical: https://docs.oraxbot.com/platforms/fluxer
+openGraph:
+  title: "Connect Fluxer and Discord channels with Orax"
+  description: "Set up a two-way chat bridge between Fluxer and Discord and test it from both servers."
+  url: https://docs.oraxbot.com/platforms/fluxer
+  siteName: Orax Bot Docs
+---
+
+# How to bridge Fluxer channels to Discord
 
 import { Callout, Steps } from "nextra/components";
 
-Fluxer is a chat platform that Orax supports alongside Discord and Telegram. With Orax for Fluxer, you can link your Fluxer server channels to interserv groups and chat seamlessly with communities across all three platforms. Messages, attachments, and embeds are relayed in both directions using webhooks.
+To connect Fluxer and Discord, add Orax to both servers and link one channel from each to **the same Orax group**. Members can then chat from either platform. Orax relays messages, attachments and embeds in both directions using webhooks.
+
+You can also link channels from two Fluxer servers without using Discord. Use a separate group for each conversation you want to keep apart.
 
 ![Illustration of the Fluxer platform and the Orax bot](/Fluxer_and_Orax.webp)
 
@@ -11,23 +25,33 @@ Fluxer is a chat platform that Orax supports alongside Discord and Telegram. Wit
 ## Getting Started
 
 <Steps>
-  ### Invite the bot
+### Invite Orax to both servers
 
-Add Orax to your Fluxer server using the invite link above. Make sure the bot has permission to view channels, send messages, manage webhooks, and attach files in the channels you want to link.
+Use the Fluxer invite above and [add Orax to Discord](/getting-started/invite-bot). Ask an administrator on each server to choose a test channel. Let Orax view the channel, send messages, manage webhooks and attach files.
 
-### Create an interserv group
+### Create one group on Discord
 
-Run `/create-interserv-group <name>` in any Fluxer channel, or use the **Create an interserver group** button in the [dashboard](https://oraxbot.com/dashboard/fluxer). A group is the hub that connects channels across servers and platforms.
+In the [Orax dashboard](https://oraxbot.com/dashboard), select your Discord server, create a group and choose the first channel, for example `#community`. Copy the group join link from the group details. If you already have a group, reuse its link instead of creating another one.
 
-### Link a channel
+### Link the Fluxer channel
 
-Run `/link-channel <group_link>` in the Fluxer channel you want to connect. You can find the group link on the [explore](https://oraxbot.com/explore) page.
+In the destination Fluxer channel, for example `#lounge`, run `/link-channel <group_link>` with the link you copied. Use the Orax group link, not a Discord server invite. Share it only with administrators you trust.
 
-### Start chatting
+### Test the bridge in both directions
 
-Messages sent in the linked channel are now relayed to every other channel in the group — on Fluxer, Discord, and Telegram.
+Send a new message in `#community` on Discord. Check that it appears in `#lounge` on Fluxer, then send a message back. Before opening the channels to members, tell them which other communities can read their posts.
 
 </Steps>
+
+### Why are messages missing on one side?
+
+- Run `/channel-infos` in both channels. The group must match, even if the channels have identical names.
+- If only one side receives messages, check Orax’s permissions in the destination channel, especially **Manage Webhooks** and **Send Messages**.
+- If only some posts are missing, check the group’s [message filters](/configuration/message-filters). For missing files, check **Attach Files** in the receiving channel.
+
+### How do I move a community from Discord to Fluxer gradually?
+
+Link the busiest Discord channel to its new Fluxer counterpart first so members can switch at their own pace without losing touch. Repeat one channel at a time, using a separate Orax group for each pair so public and private rooms stay separated. Once everyone has moved, run `/unlink-channel` on the old Discord channel.
 
 ## Dashboard
 
