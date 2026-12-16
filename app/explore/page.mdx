@@ -1,64 +1,24 @@
 # Explore
 
-import { Cards, Callout } from 'nextra/components'
+import { Cards } from 'nextra/components'
 
-Explore is Orax's public directory of interserv groups. Server owners can publish their groups for discovery, and users can browse, vote, and join published groups.
+Explore is Orax's public directory of interserv groups. Browse [the website](https://oraxbot.com/explore) or, as a server administrator, run `/help` and choose **Start setup** → **Join a group** → **Explore groups**.
 
 <Cards>
-  <Cards.Card title="Publish a Group" href="/explore/publish" />
+  <Cards.Card title="Discover Groups" href="/explore/discover" />
   <Cards.Card title="Join a Group" href="/explore/join" />
+  <Cards.Card title="Publish a Group" href="/explore/publish" />
+  <Cards.Card title="Review Join Proposals" href="/explore/proposals" />
 </Cards>
 
-## What Is Explore?
+## Find a group for your server
 
-The Explore page at [oraxbot.com/explore](https://oraxbot.com/explore) is a community-driven directory where:
+Compare group descriptions, connected servers and activity. On the website, you can vote for a group once every 24 hours to help it appear higher in the directory. These votes are separate from [voting for Orax Plus](/premium/vote).
 
-- **Group owners** can publish their interserv groups with a description and image
-- **Users** can browse published groups, see connected servers, and vote for their favorites
-- **Server admins** can submit join requests to published groups
-- **Group owners** can accept or deny join requests
+A public server invite lets you visit a server without linking a channel. Server owners control invite visibility in [server settings](/configuration#server-level-settings).
 
-<Callout type="info">
-  Explore is currently in **beta**. Features and UI may change as we gather feedback.
-</Callout>
+To share messages with a group, [request to join](/explore/join) and choose a channel. Messages won't sync until the request is approved and the channel is linked.
 
-## Key Features
+## List your own group
 
-### Browsing Groups
-- Paginated listing of all published interserv groups
-- Each group shows its name, description, image, and message count
-- Groups are sorted by activity and votes
-
-### Voting
-- Users can vote for groups they like (24-hour cooldown per group)
-- More votes = higher visibility in the directory
-- Voting helps surface active and popular groups
-
-### Joining Groups
-- Submit a join request to a published group
-- The group owner receives the request in their designated proposals channel
-- The owner can accept or deny the request with a button click
-- If accepted, your channel is linked to the group
-
-### Public Servers
-- Each group can show its public servers (if enabled by server owners)
-- Public servers include direct Discord invite links
-- Server owners control their server's public visibility in [server settings](/configuration#server-level-settings)
-
-## Explore Page Sections
-
-| Section | Description |
-|---|---|
-| **Group Directory** | Browse all published groups with pagination |
-| **Group Detail** | View a specific group's description, image, connected servers, and vote count |
-| **Publish Form** | Configure your group's explore listing |
-| **Join Request** | Submit a request to join a published group |
-
-## Accessing Explore
-
-- **Website**: [oraxbot.com/explore](https://oraxbot.com/explore)
-- **Dashboard**: Click "Explore" in the dashboard sidebar
-
-<Callout type="tip">
-  You need to be logged in with Discord to vote, publish, or join groups. Authentication is handled via Discord OAuth.
-</Callout>
+[Publish your group](/explore/publish) with a description and image. Choose a channel where you can [review incoming requests](/explore/proposals) and accept or decline them.

@@ -1,77 +1,26 @@
 # Join a Group
 
-import { Steps, Callout } from 'nextra/components'
+A public listing lets you request a link between a channel on your server and an interserv group. If the owner already gave you a group invite, [use the invite directly](#join-with-an-invite) instead.
 
-You can join a published interserv group from the Explore page by submitting a join request to the group owner.
+## Request access in Orax
 
-## How to Join
+1. As a server administrator, run `/help` and choose **Start setup** → **Join a group** → **Explore groups**.
+2. [Find a group](/explore/discover), select it and choose **Request to join**.
+3. Choose a text, announcement, voice or stage channel on this server. Selecting the channel sends the proposal. To reconsider before sending, choose **Back to groups**.
+4. Look for **Join request sent** with the group and channel names. This confirms delivery, not approval.
 
-<Steps>
+## Request access on the web
 
-### Browse the Explore Page
+Sign in at [Explore](https://oraxbot.com/explore), open a group and click **Join**. Choose a server and channel you have permission to link, then submit the request. If you include a description, remember that the proposal may appear in a shared channel.
 
-Visit [oraxbot.com/explore](https://oraxbot.com/explore) and browse published groups.
+## While you wait
 
-### Select a Group
+No messages are shared until a [group moderator accepts the proposal](/explore/proposals) and Orax links the channel. Keep the channel available and check [Orax's permissions](/commands/link-channel#permissions). On Discord, Orax may create a replacement if the channel disappears or gets linked elsewhere before approval.
 
-Click on a group to see its details, including description, image, connected servers, and vote count.
+If the group is no longer published or Orax can't deliver the proposal, return to the list and choose another group or try again later.
 
-### Submit a Join Request
+## Join with an invite
 
-Click the "Join" button. You'll be prompted to:
+A direct group invite doesn't require a proposal. Choose **I have a link** under **Join a group**, paste the invite and select a channel. Alternatively, open the invite on the web and select your server and channel, or use [the link command](/commands/link-channel).
 
-1. Select which of your servers you want to join from
-2. Select which channel in that server should be linked
-
-### Wait for Approval
-
-Your join request is sent to the group owner's proposals channel. The owner can accept or deny your request.
-
-### Get Linked
-
-If accepted, your selected channel is automatically linked to the group, and message sync begins immediately.
-
-</Steps>
-
-## Join Request Flow
-
-1. You submit a join request with your server and channel selection
-2. A proposal message appears in the group owner's proposals channel
-3. The proposal shows:
-   - Your server name
-   - The channel you want to link
-   - Your server's public information (if available)
-4. The owner clicks **Accept** or **Deny**
-5. You receive a notification of the decision
-
-<Callout type="info">
-  Join requests are not instant — they require approval from the group owner. Be patient and make sure your server is presentable (set a public name and invite link in server settings).
-</Callout>
-
-## Tips for Getting Accepted
-
-- **Set your server's public name** — Go to dashboard settings and set a clear, recognizable public name
-- **Enable public visibility** — Toggle your server to public so the owner can see your server info
-- **Set a public invite link** — Provide a working Discord invite link so the owner can check out your server
-- **Choose the right channel** — Select a channel that's appropriate for the group's topic
-
-## Joining via Link
-
-You can also join a group directly via a join link (if the group owner shared one with you):
-
-1. Go to `oraxbot.com/join/<link>`
-2. Select your server and channel
-3. The channel is linked immediately (no approval needed for direct links)
-
-<Callout type="tip">
-  Direct join links bypass the approval process. Group owners share these links privately with specific servers they want to invite.
-</Callout>
-
-## After Joining
-
-Once your channel is linked to the group:
-
-- Messages start syncing immediately
-- You can use all [commands](/commands) in the linked channel
-- You can configure [channel-specific settings](/configuration/channel-settings)
-- The group owner can still mute you or unlink your channel if needed
+After linking, check `/channel-infos` and [send your first synced message](/getting-started/first-message).

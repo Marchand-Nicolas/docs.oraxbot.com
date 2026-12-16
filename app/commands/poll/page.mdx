@@ -2,10 +2,10 @@
 
 import { Callout } from 'nextra/components'
 
-Creates and manages polls on **Fluxer**. If the channel is linked to an interserv group, the poll is relayed as **Orax Polls** to every linked channel.
+Creates and manages **local or shared polls** on Fluxer. In an unlinked channel, the poll and results stay in that channel. In a linked channel, Orax shares them with the whole interserv group. No extra flag is needed.
 
 <Callout type="info">
-  Discord has no `/poll` command. Create polls with Discord's native poll UI — they still sync and aggregate. See [Polls](/features/polls).
+  Discord has no `/poll` slash command. Use Discord's native poll composer or start a [debate](/commands/game#custom-debates) with `/game`.
 </Callout>
 
 ## Usage
@@ -27,7 +27,8 @@ Example:
 | Create | Everyone |
 | Vote | Everyone |
 | Results | Everyone |
-| End / cancel | Poll host, server **Administrator**, or [group moderator](/configuration/moderators) |
+| End / cancel a local poll | Poll host or server **Administrator** |
+| End / cancel a shared poll | Poll host, server **Administrator** or [group moderator](/configuration/moderators) |
 
 ## Create fields
 
@@ -47,12 +48,10 @@ Example:
 /poll cancel <id>
 ```
 
-Bare aliases also work: `/vote`, `/results`, `/end`, `/cancel`.
+Use the poll ID and count options from **1**. For example, `/poll vote 42 2` selects the second answer in poll 42. You can also use the vote menu. Select the same answer again to remove your vote. With `--single`, choosing another option replaces your previous vote.
 
-On Fluxer, the poll message includes a select menu. Pick an option to vote (or to remove that vote). With `--single`, choosing another option replaces the previous one.
+- `results` posts the current totals without closing the poll.
+- `end` closes voting and posts final results, just like automatic expiry.
+- `cancel` closes voting without posting final results.
 
-## Notes
-
-- Polls work in **any** Fluxer channel. Linking the channel makes them sync across the group.
-- When the poll ends, combined results are posted (including native Discord votes if the poll was relayed there).
-- See [Polls](/features/polls) for how aggregation works.
+Results are public in the original channel for a [local poll](/features/polls#local-polls) or across the group for a shared poll.

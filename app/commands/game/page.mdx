@@ -1,0 +1,50 @@
+# /game
+
+import { Callout } from 'nextra/components'
+
+Starts or stops a [mini-game](/features/mini-games) in the current channel or across its interserv group. Run `/game` without arguments to pick a game at random.
+
+## Usage
+
+On Discord, use the slash command:
+
+```
+/game [type] [question] [option1] [option2]
+```
+
+On Fluxer, use text commands:
+
+| Discord `type` | Fluxer command | Effect |
+|---|---|---|
+| Hangman | `/game hangman` | Guess the hidden word in chat |
+| Debate Poll (Random) | `/game debate` | Pick a random debate prompt |
+| Would You Rather | `/game wyr` | Choose between two alternatives |
+| Unpopular Opinion | `/game unpopular` | Agree or disagree with a statement |
+| Stop current game | `/game stop` | Reveal the Hangman word or post the final debate results |
+
+## Custom debates
+
+On Discord, enter a `question` without a `type` to start a debate. Add both `option1` and `option2` to name the two sides. Otherwise, Orax uses **Agree** and **Disagree**.
+
+On Fluxer, quote the question and each answer separately:
+
+```
+/game debate "Pineapple belongs on pizza."
+/game wyr "Which power would you choose?" "Time travel" "Invisibility"
+```
+
+Orax keeps the first **300 characters** of the question and **80 characters** per answer. Voting lasts **15 minutes**.
+
+<Callout type="info">
+  For more than two options, multiple answers or a custom duration, use [Polls](/features/polls) instead.
+</Callout>
+
+## Permissions
+
+| Action | Who |
+|---|---|
+| Start or play | Everyone |
+| Stop a local game | Game host or server **Administrator** |
+| Stop a group game | Game host, server **Administrator** or [group moderator](/configuration/moderators) |
+
+If Hangman and a debate are both running, **Stop current game** targets Hangman first.

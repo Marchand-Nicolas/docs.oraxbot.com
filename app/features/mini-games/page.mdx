@@ -1,0 +1,46 @@
+# Mini-games
+
+import { Callout } from 'nextra/components'
+
+Use [`/game`](/commands/game) on Discord or Fluxer to play Hangman or start a debate. In an **unlinked channel**, the game stays in that channel. In a **linked channel**, the whole interserv group plays together.
+
+Each channel or group can have one Hangman round and one debate running at the same time.
+
+## Hangman
+
+Choose **Hangman** on Discord or type `/game hangman` on Fluxer. Send guesses as ordinary chat messages, without a command.
+
+- Send a single letter to reveal every matching position, or a word of the exact length to solve the puzzle. For `_ _ _ _ _`, try `e` or `apple`.
+- Case and accents don't matter. Repeated letters, words of the wrong length and messages containing spaces or punctuation don't count.
+- Everyone shares **6 mistakes**. An incorrect letter or full-word guess costs one mistake.
+
+Reveal every letter or guess the word before the sixth mistake to win. The round expires after **10 minutes** without a new accepted guess.
+
+## Debate polls
+
+Choose **Debate Poll (Random)** for a surprise, or pick a format:
+
+| Format | How to play |
+|---|---|
+| **Would You Rather** | Pick one of two alternatives |
+| **Unpopular Opinion** | Agree or disagree with a statement |
+
+Use a built-in prompt or [write your own question and answers](/commands/game#custom-debates). Select a voting button to take a side. Choose the other side to switch, or select the same answer again to remove your vote.
+
+The panel updates vote counts and percentages as people vote. In a linked group, the breakdown shows how each participating server voted. After **15 minutes**, or when the game is stopped, Orax posts the final results where the game was played.
+
+<Callout type="info">
+  Debates use Orax voting buttons, not Discord's native [polls](/features/polls). You can start a debate on Discord even though there's no `/poll` slash command.
+</Callout>
+
+## Automatic games
+
+In the owner server, open [`/manage-group`](/commands/manage-group) and select **Features**. Enable **Auto events**, then choose **Auto events frequency**. Orax picks a random game when the group reaches the message threshold and the cooldown has passed.
+
+| Frequency | Group messages | Minimum cooldown |
+|---|---|---|
+| Low | 200 | 60 minutes |
+| Medium (default frequency) | 80 | 25 minutes |
+| High | 35 | 10 minutes |
+
+Bot and webhook messages don't count. Counting pauses during Hangman. Automatic games only run in linked groups; you can still start a game manually with `/game`.

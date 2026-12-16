@@ -1,0 +1,17 @@
+# Image Moderation
+
+Image Moderation checks the content of images before Orax relays a new message. To block all images regardless of content, use a [media filter](/configuration/message-filters) instead.
+
+## Enable Image Moderation
+
+Open the [dashboard](https://oraxbot.com/dashboard), select the group and enable **Image Moderation** in its settings. This group-wide option is off by default and requires [Orax Plus](/premium) on the server that owns the group.
+
+## What Orax checks
+
+Orax sends eligible images to OpenAI's moderation service. It looks for attachments first, then files prepared for relay (including forwarded images and stickers rendered as images), then embed images and thumbnails. By default, Orax checks up to **four distinct images per message**, with an **8 MiB limit per image**. Supported formats are PNG, JPEG and WebP.
+
+If any image is flagged, Orax blocks the **entire message**, including its text and other files. It records the matched category and score when available in the configured [log channel](/configuration/log-messages) and tries to delete the original. After a successful deletion, Orax tries to notify the author by DM.
+
+## Limits
+
+An unsupported or oversized file, a failed download or an unavailable moderation service does not by itself block the message. Orax does not repeat the image scan on [edits](/features/edit-delete-sync) or during [resync](/commands/resync).

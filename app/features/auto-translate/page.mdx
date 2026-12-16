@@ -2,7 +2,7 @@
 
 import { Callout } from 'nextra/components'
 
-Orax can automatically translate synced messages into the language of each channel. When enabled, every message relayed across your interserv group is translated on-the-fly, so every community reads messages in their preferred language — no manual effort required.
+Orax can translate the same message into a different language for each linked channel. For example, a message sent in an English channel can arrive in French in one channel and Spanish in another.
 
 <Callout type="warning">
   Auto Translate is an **Orax Plus** feature. You need an active Orax Plus subscription (or an active vote) to enable it. See [Orax Plus](/premium) for details.
@@ -49,11 +49,16 @@ Once translation is enabled at the group level, you can choose a target language
 3. Open the channel settings
 4. Under **Translation language**, select the desired language
 
-There is no group-wide default language. If no language is set for a channel, messages relayed to it are not translated.
+### Translation language not set
 
-<Callout type="info">
-  The list of available languages includes English, Spanish, French, German, Portuguese, and many more.
-</Callout>
+There is no group-wide default language. Until you choose a target, incoming messages stay in their original language. Orax can attach a **Translation language not set** notice to an incoming message with text or embeds, at most once every **10 minutes per destination channel**.
+
+A **server administrator or group moderator** can set the language directly in that linked channel:
+
+- **Discord:** Click **Choose language** on the notice. In the private menu, use **More languages** or **Previous** to browse, then select a language.
+- **Fluxer:** Send `/translation_language <code>` in the channel, for example `/translation_language fr` for French.
+
+Orax confirms the choice for that channel. It applies to future messages, not earlier copies. The notice is skipped for resyncs, log channels, Discord Components V2 messages and messages that already carry an Orax Plus resource warning.
 
 ## What Gets Protected
 
@@ -67,7 +72,7 @@ To prevent breaking Discord formatting and functionality, the following elements
 | **Code blocks** | `` `inline code` `` / ` ```code block``` ` | Preserved as-is |
 
 <Callout type="warning">
-  If your Orax Plus subscription expires or your vote period ends, Auto Translate is automatically disabled for your group. Messages will continue to sync normally, but without translation.
+  If the owner server loses Orax Plus, Orax skips translation for Discord destinations. [Fluxer](/platforms/fluxer#auto-translate) does not require a separate entitlement check at delivery.
 </Callout>
 
 ## Limitations
@@ -76,4 +81,4 @@ To prevent breaking Discord formatting and functionality, the following elements
 - The source language is the origin channel's translation language, and is only **auto-detected** when that channel has none. A channel's language therefore applies in both directions: messages sent from it must be written in that language
 - Translation quality may vary by language pair
 - Very long messages may take slightly longer to relay due to the translation step
-- Only message text is translated — attachments, embeds, and other content remain unchanged
+- Orax translates message text and embed text such as titles, descriptions, fields and footers, but not the contents of attached files. If translation fails, Orax keeps the original text.

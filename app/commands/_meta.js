@@ -17,6 +17,8 @@ export default {
   'settings': 'Settings',
   'giveaway': 'Giveaway',
   'poll': 'Poll',
+  'game': 'Game',
+  'vote': 'Vote',
   'call': 'Call',
   'battle': 'Battle'
 }

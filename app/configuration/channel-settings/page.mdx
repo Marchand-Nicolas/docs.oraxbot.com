@@ -6,13 +6,12 @@ Channel settings are **per-channel overrides** that take precedence over group-l
 
 ## Available Channel Settings
 
-| Setting | Description | Default (inherits from group) |
+| Setting | Description | Default |
 |---|---|---|
 | **Message Direction** | Controls which direction messages flow: All, Incoming only, Outgoing only | All messages |
-| **User Warning Message** | Toggle the first-time user warning for this channel | Inherits from group |
-| **Custom Warning Message** | Override the warning message text for this channel | Inherits from group |
+| **User Warning Message** | Toggle [new user warnings](/moderation/new-user-warnings) for this channel. The group supplies the text. | Inherits from group (off by default) |
 | **Reply Style** | Override how replies are displayed in this channel (see [Reply Styles](/configuration/group-settings#reply-styles)) | Inherits from group |
-| **Translation Language** | Target language for auto-translated messages (only visible when group translation is enabled) | Inherits from group |
+| **Translation Language** | Target for incoming messages and source for outgoing messages with [Auto Translate](/features/auto-translate) | Unset: incoming messages stay untranslated, outgoing language is detected automatically |
 
 ## Message Direction
 

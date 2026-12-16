@@ -1,0 +1,24 @@
+# Review Join Proposals
+
+Requests from the setup menu and the Explore website follow the same process. A proposal names the group and the requesting server. It can include the server icon and a description supplied with the request.
+
+## Where proposals arrive
+
+1. Orax tries the proposals channel selected when you [publish the group](/explore/publish).
+2. If that channel is missing or delivery fails, Orax tries linked channels on the server that owns the group, stopping at the first successful delivery.
+3. If none works, Orax tries all remaining reachable linked channels. The same proposal may appear in several servers.
+
+Choose a dedicated channel that your moderators monitor. Give Orax **View Channel**, **Send Messages** and **Embed Links** there. If no delivery succeeds, the requester sees an error rather than a confirmation.
+
+## Accept or deny
+
+Only [group moderators](/configuration/moderators) can act on a proposal, even when it appears in a shared channel.
+
+- **Accept** asks Orax to link the proposed channel. On success, Orax marks the request accepted and tries to notify the linked channel.
+- **Deny** marks the request denied without linking a channel. Don't rely on a private notification to the requester.
+
+## If the proposed channel is unavailable
+
+On Discord, if Orax can't find the original channel or it's already linked to another group, Orax tries to create `#interserv` and link it instead. For a conflict, it tries to place the new channel next to the original without changing the existing link.
+
+Creating a replacement requires **Manage Channels**. If creation fails, ask the requesting administrator to choose an unused channel and [submit another request](/explore/join). Normal [link permissions](/commands/link-channel#permissions) and group channel limits still apply.

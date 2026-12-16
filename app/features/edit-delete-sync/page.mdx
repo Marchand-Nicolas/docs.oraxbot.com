@@ -9,9 +9,14 @@ When you edit or delete a message in a linked channel, Orax automatically propag
 When a user edits their message in a linked channel:
 
 1. Orax detects the edit via Discord's `messageUpdate` event
-2. The bot looks up all mirrored copies of the message in the database
-3. Each mirrored message is updated via a webhook PATCH request
-4. The edit reflects the new content, including attachments and embeds
+2. For changes to text or attachments, Orax checks the [word blacklist](/configuration/word-blacklist) first, then the [message filters](/configuration/message-filters). It also runs these checks if the platform doesn't specify what changed.
+3. If the edit passes, Orax looks up the mirrored copies and updates them.
+
+### Blocked edits
+
+If an edit fails either check, Orax never sends the edited version to other channels. It logs the attempt in the configured [log channel](/configuration/log-messages) and tries to delete the original message. If deletion succeeds, Orax tries to DM the author with the reason. Bots and webhooks don't receive DMs.
+
+Removing the previous copies depends on delete sync. [Image Moderation](/moderation/image-moderation) does not rescan images on edits.
 
 <Callout type="info">
   Edits work for up to **30 days** after the original message was sent, due to the data retention policy for message mappings.

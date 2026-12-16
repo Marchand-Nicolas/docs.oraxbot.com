@@ -1,21 +1,28 @@
 # Random Calls (/call)
 
-import { Callout } from 'nextra/components'
+Any server member can run [`/call`](/commands/call) to chat with another server without creating a permanent link. Orax relays messages, replies, edits, attachments and reactions between participating channels.
 
-Orax lets any channel or interserv group temporarily connect with a random server or active group — Omegle-style — using [`/call`](/commands/call).
+- **Unlinked channel:** Orax creates a temporary group and removes it when the search or call ends.
+- **Linked channel:** The whole interserv group participates. Leaving the call does not remove existing links.
 
-## How It Works
+A call can include **up to 3 groups** and **fewer than 32 channels** in total. For example, two groups with 16 channels each cannot connect.
 
-1. A server administrator or [group moderator](/configuration/moderators) runs [`/call`](/commands/call) in a channel.
-2. If the channel is not yet in a group, Orax creates a temporary group for the duration of the call. If the channel is already part of a group, the entire group joins the call together (as long as the combined size is **under 32 channels**).
-3. Orax matches the caller with another searching server, an ongoing call, or a group that has **Accept calls** enabled (prioritizing the most recently active groups).
-4. Messages, replies, edits, attachments, and reactions are bridged live between both sides.
-5. Either side can click **⏭️ Next** to skip to another partner or **📴 Hang up** to end the call. Calls also end automatically after **30 minutes of inactivity** (with a reminder 5 minutes before expiration).
+## How Orax Finds a Partner
 
-## Accepting Incoming Calls
+1. For up to **15 seconds**, Orax looks for another caller or a two-group call with room for a third group. If the search takes more than a few seconds, Orax shows a countdown on Discord.
+2. If there is no match, Orax sends invitations for up to **2 more minutes** to groups with **Accept calls** enabled. It prioritizes recent activity and invites up to two groups every 10 seconds, up to 20 groups in all.
+3. The first group to answer connects. Orax also keeps looking for other callers and open calls while invitations are pending. Once a match is found, the caller cancels or time runs out, Orax removes or closes outstanding invitations.
 
-Groups published on [Explore](/explore) accept incoming `/call` requests by default so callers always find active communities quickly.
+Use `/call action:hangup` to cancel while waiting. If nobody connects, you can try again later.
 
-Group owners can enable or disable **Accept calls** at any time:
-- On Discord / Fluxer: run [`/manage-group`](/commands/manage-group) and click **Accept calls** / **Reject calls**.
-- On the web: open your group settings on the [Dashboard](https://oraxbot.com/dashboard) and toggle **Accept incoming /call requests**.
+## Incoming Calls
+
+**Accept calls** lets your group receive invitations. It does **not** automatically connect you to the caller. Any member can click **Answer** in an invited channel. If the invitation has no button, follow its prompt to run `/call`.
+
+To change this setting, choose **Accept calls** or **Reject calls** in [`/manage-group`](/commands/manage-group), or toggle **Accept incoming /call requests** in the [Dashboard](https://oraxbot.com/dashboard). Orax skips locked groups and groups with syncing disabled.
+
+## Leaving a Call
+
+Any member can select **Next** to leave and search again, or **Hang up** to disconnect the group. After **Next**, Orax avoids pairing the same channels for **10 minutes**.
+
+Each message resets the **30-minute inactivity timer**. Orax sends a reminder **5 minutes** before the call expires.

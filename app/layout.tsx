@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/react";
 import { Footer, Layout, Navbar } from "nextra-theme-docs";
-import { Banner, Head } from "nextra/components";
+import { Head } from "nextra/components";
 import { getPageMap } from "nextra/page-map";
 import "nextra-theme-docs/style.css";
 import "./globals.css";
@@ -21,12 +21,6 @@ export const metadata = {
     siteName: "Orax Bot Docs",
   },
 };
-
-const banner = (
-  <Banner storageKey="orax-docs-launch">
-    Welcome to the Orax Bot documentation!
-  </Banner>
-);
 
 const navbar = (
   <Navbar
@@ -78,7 +72,6 @@ export default async function RootLayout({ children }) {
       <Head />
       <body>
         <Layout
-          banner={banner}
           navbar={navbar}
           pageMap={await getPageMap()}
           docsRepositoryBase="https://github.com/Marchand-Nicolas/docs.oraxbot.com/tree/master"

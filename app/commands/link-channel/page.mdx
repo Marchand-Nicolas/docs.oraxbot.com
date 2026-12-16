@@ -1,52 +1,34 @@
 # /link-channel
 
-import { Callout } from 'nextra/components'
-
-Links a channel to an existing interserv group using a join link.
+Connects a channel directly to an interserv group. To request access without an invite, use [Explore](/explore/join) instead.
 
 ## Usage
 
 ```
-/link-channel channel:<channel> link:<join link>
+/link-channel
+/link-channel channel:#general
+/link-channel link:https://oraxbot.com/join/123456789
+/link-channel channel:#general link:Community Hub
 ```
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `channel` | Channel | Yes | Text, voice, or stage channel (forum channels are not in the picker) |
-| `link` | String | Yes | Group join link from the owner |
+| Parameter | Required | Description |
+|---|---|---|
+| `channel` | No | Defaults to the current channel. The Discord picker includes text, announcement, voice, stage and forum channels. |
+| `link` | No | A group invite URL, the invite code, or the exact name of a group this server owns (case-insensitive). |
+
+## Without a link
+
+- **This server owns groups:** Choose from up to 25 of its newest groups, even if there's only one. Choose **I have a link** to enter another group's invite instead.
+- **This server owns no groups:** Choose **Start setup** to create a group, enter an invite or [browse public groups](/explore/discover).
+
+If an invite isn't recognized, Orax may suggest one of your server's groups. It won't connect you to the suggested group automatically.
 
 ## Permissions
 
-- **Administrator** — Required to use this command
+You need **Administrator**. On Discord, Orax needs **View Channel**, **Send Messages** and **Manage Webhooks** in the target channel. Check channel overrides as well as server roles.
 
-## What It Does
+[Voice and stage channels](/features/voice-channels) also require **Connect**, **Speak** and Orax Plus on Discord. Only one voice connection can be active per server.
 
-1. Verifies the join link is valid
-2. Creates a webhook in the channel for message relay
-3. Registers the channel in the group's linked channels
-4. Starts synchronizing messages
+## Check the connection
 
-## Example
-
-```
-/link-channel channel:#general link:https://oraxbot.com/join/abc123xyz
-```
-
-**Bot response:**
-> ✅ This channel has been linked to the interserv group **"My Awesome Group"**!
-> 
-> Messages sent here will now be synced with all other linked channels.
-
-<Callout type="warning">
-  The bot needs **Manage Webhooks** permission in the channel to create the relay webhook. If the bot doesn't have this permission, the link will fail.
-</Callout>
-
-<Callout type="info">
-  You can also link **voice and stage channels** — pick them from the channel selector. Linking a voice channel requires **Orax Plus** and enables both chat sync and the live audio bridge. See [Voice Channels](/features/voice-channels).
-</Callout>
-
-## Checking the Link
-
-After linking, you can verify the connection with:
-- `/channel-infos` — See group info and connected servers
-- `/debug-channel` — Run full diagnostics
+Orax registers the channel and creates a relay webhook on Discord. Check `/channel-infos` for the group and connected servers, or run `/debug-channel` if messages aren't arriving. To move a channel to another group, [unlink it](/commands/unlink-channel) first.

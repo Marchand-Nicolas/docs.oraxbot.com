@@ -1,69 +1,24 @@
 # Link a Channel
 
-import { Steps, Callout } from 'nextra/components'
+Choose a channel whose members expect to share messages with other servers. You need **Administrator**. On Discord, give Orax **View Channel**, **Send Messages** and **Manage Webhooks** in that channel.
 
-Linking a channel connects it to an interserv group, enabling message synchronization with all other channels in the same group.
+## Choose how to connect
 
-## Linking a Channel
+| What you have | What to do |
+|---|---|
+| A group owned by this server | Run `/link-channel` in the target channel and select your group. |
+| An invite from another owner | Run `/link-channel link:<join link>` in the target channel. No approval is needed. |
+| No invite | Run `/help` → **Start setup** → **Join a group** → **Explore groups**. [Request access](/explore/join) and wait for approval. |
+| A new community to set up | Choose **Start setup** → **Create a group**, enter a name and select its first channel. Share the resulting invite with trusted server admins. |
 
-<Steps>
+To target a different channel, use the optional `channel` argument of [the link command](/commands/link-channel). Each channel can belong to only one group. Use [the unlink command](/commands/unlink-channel) before switching groups.
 
-### Get the Join Link
+## What members see
 
-You need the join link for the interserv group you want to connect to. The group creator can find this link in:
-- The bot's response to `/create-interserv-group`
-- The [Orax Dashboard](https://oraxbot.com/dashboard) under the group's details
-- The `/channel-infos` command in an already-linked channel
+After linking, Orax tries to post a welcome message explaining what gets shared. It includes links to the dashboard, Explore, documentation, support and privacy policy. For voice channels, the notice also explains audio sharing.
 
-### Run the Command
+Where supported, Orax also tries to add a relay notice to the topic of non-voice channels. A missing notice doesn't mean linking failed. Run `/channel-infos` to verify the connection.
 
-In the channel you want to link, use:
+## Test the link
 
-```
-/link-channel channel:<channel> link:<join link>
-```
-
-You'll need **Administrator** permission to use this command.
-
-### Enter the Join Link
-
-Pick the channel and paste the join link. Orax will verify the link and connect the channel to the group.
-
-### Start Chatting
-
-Your channel is now linked! Any message sent in this channel will be automatically relayed to all other channels in the same interserv group, and vice versa.
-
-</Steps>
-
-<Callout type="warning">
-  The bot needs **Manage Webhooks** permission in the channel to create the webhook used for message relay. If the bot doesn't have this permission, the link will fail.
-</Callout>
-
-## What Happens When You Link?
-
-When a channel is linked to a group, Orax:
-
-1. **Creates a webhook** in the channel — this is how messages from other servers are posted
-2. **Registers the channel** in the group's linked channels list
-3. **Starts syncing** — new messages, edits, deletions, reactions, and threads will be synchronized
-
-## Linking Multiple Channels
-
-You can link multiple channels in your server to the same or different groups:
-
-- **Same group**: Link multiple channels to create multiple entry points for the same conversation
-- **Different groups**: Link different channels to different groups for separate conversations
-
-## Unlinking a Channel
-
-To remove a channel from a group, use:
-
-```
-/unlink-channel channel:<channel>
-```
-
-This removes the channel from all interserv groups it's connected to. You need **Administrator** permission to unlink.
-
-## What's Next?
-
-Now that your channel is linked, [send your first synced message](/getting-started/first-message)!
+[Send a test message](/getting-started/first-message) and ask someone in another linked channel to confirm receipt. If yours is the only channel, there's nowhere to relay messages yet. Invite another server or [publish your group](/explore/publish) so others can request access.

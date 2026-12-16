@@ -2,7 +2,15 @@
 
 import { Callout } from 'nextra/components'
 
-Orax syncs polls across interserv groups. Discord uses native polls. Fluxer uses [`/poll`](/commands/poll). When a poll ends, votes from every mirrored copy are counted together and the combined results are posted.
+Use Discord's native poll composer or [`/poll`](/commands/poll) on Fluxer. The channel where you create the poll determines who sees it.
+
+## Local polls
+
+In an **unlinked Fluxer channel**, `/poll` posts a voting panel without requiring an interserv group. Orax updates the panel as members vote and posts the results in the same channel when voting closes. The host or a server administrator can end or cancel the poll early.
+
+In an **unlinked Discord channel**, Discord handles native polls directly. Orax doesn't track or relay them.
+
+For a two-choice vote with a 15-minute timer on either platform, try a [debate poll](/features/mini-games#debate-polls).
 
 ## Discord (native polls)
 
@@ -32,7 +40,9 @@ Default duration is **24 hours**. Options: **2–10**. Multiple answers are allo
 
 ## Vote aggregation
 
-When a poll expires (or is ended early on Fluxer):
+For a **linked Fluxer poll**, all copies share the same Orax vote counts. Orax posts the totals in the linked channels when the poll ends. Cancelling it closes voting without posting results.
+
+For a **native Discord poll** in a linked channel, Orax combines votes from separate copies at expiry:
 
 1. A scheduler checks for due polls about every **15 seconds**
 2. Orax reads vote counts from **all** Discord copies of the poll

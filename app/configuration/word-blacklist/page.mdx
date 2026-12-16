@@ -6,9 +6,7 @@ The word blacklist is a simple filtering system that prevents messages containin
 
 ## How It Works
 
-1. When a message is sent in a linked channel, Orax checks the message content
-2. If the message contains any word from the blacklist, it is **blocked** (not relayed)
-3. The sender may receive a notification that their message was blocked (depending on settings)
+Orax checks new messages and [edits to text or attachments](/features/edit-delete-sync#blocked-edits). The first matching rule stops relay and appears in the moderation log if configured. Orax tries to delete the original and, if successful, notify the sender by DM.
 
 <Callout type="info">
   The word blacklist is a simpler alternative to the [message filters](/configuration/message-filters) system. If you need more advanced filtering (by media type, author type, etc.), use message filters instead.
@@ -16,7 +14,16 @@ The word blacklist is a simple filtering system that prevents messages containin
 
 ## Adding Words
 
-You can add any words or phrases to the blacklist. Matching is case-insensitive and uses **whole words** (blacklisting `spam` blocks `spam` and `Spam!`, but not `spamming`). Hyphenated phrases still match (`ass` matches `ass-hat`).
+Separate words or phrases with commas or line breaks. Matching ignores case. Letters, digits and underscores count as part of a word; hyphens do not.
+
+| Rule | Matches | Does not match |
+|---|---|---|
+| `spam` | `Spam!`, `spam-free` | `spamming` |
+| `spam*` | `spamming` | `antispam` |
+| `*spam` | `antispam` | `spamming` |
+| `*spam*` | `antispamming` | `scam` |
+
+Only leading and trailing asterisks act as wildcards. Orax ignores wildcard-only entries and single letters such as `a` or `*a*`.
 
 ## How to Configure
 

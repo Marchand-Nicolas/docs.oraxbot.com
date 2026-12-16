@@ -30,6 +30,10 @@ Each filter rule has a **type**, a **condition** (include or exclude), and **val
 3. **Include** rules are checked next — if any include rules exist, the message must match at least one to be relayed
 4. If no include rules exist, all non-excluded messages are relayed
 
+Keyword filters use the same [wildcard rules](/configuration/word-blacklist#adding-words) as the blacklist. Media filters check whether a media type is present, not what an image depicts. For content checks, see [Image Moderation](/moderation/image-moderation).
+
+A failed filter on a **new message** stops relay but leaves the original in place. On a [text or attachment edit](/features/edit-delete-sync#blocked-edits), Orax also logs the attempt if configured and tries to delete the original.
+
 ## Examples
 
 ### Example 1: Block all bot messages

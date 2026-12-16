@@ -1,75 +1,27 @@
 # Publish a Group
 
-import { Steps, Callout } from 'nextra/components'
-
-Publishing your interserv group makes it visible on the Explore page, allowing other server admins to discover and join your group.
+Publishing makes your group discoverable on [Explore](https://oraxbot.com/explore) and in the bot's [group browser](/explore/discover). Visitors can request access, but publishing doesn't automatically link their channels.
 
 ## How to Publish
 
-<Steps>
+1. Sign in to Explore and click **Publish your group**.
+2. Select the server that owns the group, then the group you want to list. Make sure the group has a name.
+3. Describe the community, language and rules. Optionally upload a PNG, JPG, WEBP or GIF banner up to 5 MB.
+4. Choose a proposals channel your moderators check regularly. Give Orax **View Channel**, **Send Messages** and **Embed Links** there.
+5. Leave **Published (visible on explore)** checked and click **Save**.
 
-### Open Explore
+If Orax can't post in the configured channel, it may send proposals to shared channels, including those on other servers. See [where proposals arrive](/explore/proposals#where-proposals-arrive).
 
-Go to [oraxbot.com/explore](https://oraxbot.com/explore) and click **Publish your group**. Log in if you are not already.
+## Edit or remove a listing
 
-### Select Your Server and Group
+Open the group on Explore and click **Edit**, or return to **Publish your group**. Update the description, image or proposals channel and save. To remove the listing, uncheck **Published (visible on explore)** and save. Unpublishing doesn't disconnect existing channels.
 
-Choose the server that owns the group, then the interserv group you want to publish.
+## Why a listing disappears
 
-### Fill in the Details
+Orax normally checks published groups hourly. It checks that the owner server is still available and that at least one channel can receive proposals. A working linked channel can keep the listing available even if the configured proposals channel fails. Temporary lookup errors are skipped.
 
-Provide the following information:
+- **First confirmed failure:** Orax hides the group from the directory and starts a 24-hour grace period.
+- **Recovery:** Restore Orax's access to the owner server and check the proposals channel permissions. A successful check clears the warning and restores the listing.
+- **Still failing after 24 hours:** Orax unpublishes the listing. Fix the issue, then publish again.
 
-- **Description**: A brief description of your group's topic and community
-- **Banner image** (optional): PNG, JPG, WEBP, or GIF, up to 5 MB
-- **Proposals channel**: The channel where join requests will be sent for you to review
-
-### Publish
-
-Leave **Published (visible on explore)** checked, then click **Save**. Uncheck it and save again to remove the listing.
-
-</Steps>
-
-## Published Group Information
-
-When published, your group will show the following information on the Explore page:
-
-| Field | Description |
-|---|---|
-| **Group name** | The name of your interserv group |
-| **Description** | The description you provided |
-| **Image** | The image you uploaded (if any) |
-| **Message count** | Approximate number of messages (updated periodically) |
-| **Connected servers** | List of public servers in the group |
-| **Vote count** | Number of votes received |
-
-## Managing Your Publication
-
-### Updating Details
-
-Open the group on [Explore](https://oraxbot.com/explore) and click **Edit**, or go back through **Publish your group**. You can change the description, image, proposals channel, or published state, then click **Save**.
-
-### Unpublishing
-
-Uncheck **Published (visible on explore)** and click **Save**. Existing connections remain — only the public listing is removed.
-
-### Proposals Channel
-
-The proposals channel is where join requests from other servers appear. When someone requests to join your group:
-
-1. A message appears in your proposals channel with the requesting server's name and details
-2. The message includes **Accept** and **Deny** buttons
-3. Click **Accept** to approve the join request (their channel will be linked to your group)
-4. Click **Deny** to reject the request
-
-<Callout type="tip">
-  Choose a proposals channel that your moderation team monitors regularly. You don't want to miss join requests!
-</Callout>
-
-## Message Count
-
-Orax periodically updates the message count for published groups. This is done by a scheduled task that counts messages across all linked channels. The count helps users gauge the activity level of a group.
-
-<Callout type="info">
-  Message counts are approximate and updated periodically, not in real-time.
-</Callout>
+Deleting the group also removes its listing. Low message activity alone doesn't trigger automatic unpublishing.

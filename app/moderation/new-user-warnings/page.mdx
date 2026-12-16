@@ -1,0 +1,19 @@
+# New User Warnings
+
+Orax can tell Discord users that their messages are shared with other servers. This is a notice, not a request for confirmation: the sender does not need to respond for the message to sync.
+
+## Enable the warning
+
+Warnings are **off by default** for new groups. Select **Enable warning** in [Manage Group](/commands/manage-group) or turn on **User Warning Message** in the [group settings](/configuration/group-settings). Existing groups and channels keep their previous on/off choice.
+
+You can override the switch in [channel settings](/configuration/channel-settings). The **Custom Warning Message** text applies to the whole group. Leave it at the default to use Orax's localized notice.
+
+## What users see
+
+On the first eligible message, Orax tries to DM the sender with the notice and a button for their [personal settings](/commands/settings). If the DM fails, Orax tries to reply in the channel instead.
+
+Orax records the warning **once per user per channel**. The same person can receive another notice in a different linked channel. Bots, thread messages and messages during an active interserv call do not trigger it.
+
+## Channel topic
+
+Separately, when a Discord or Fluxer channel is linked, Orax tries to append a relay notice to its topic. This does not depend on the warning switch. Orax avoids duplicate notices and may shorten the existing topic to fit. If Orax cannot edit the topic, the channel can still be linked.
