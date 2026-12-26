@@ -2,7 +2,7 @@
 
 Any server member can run [`/call`](/commands/call) to chat with another server without creating a permanent link. Orax relays messages, replies, edits, attachments and reactions between participating channels.
 
-- **Unlinked channel:** Orax creates a temporary group and removes it when the search or call ends.
+- **Unlinked channel:** Orax removes the temporary group when the search or call ends unless you enable incoming calls.
 - **Linked channel:** The whole interserv group participates. Leaving the call does not remove existing links.
 
 A call can include **up to 3 groups** and **fewer than 32 channels** in total. For example, two groups with 16 channels each cannot connect.
@@ -16,6 +16,8 @@ A call can include **up to 3 groups** and **fewer than 32 channels** in total. F
 Use `/call action:hangup` to cancel while waiting. If nobody connects, you can try again later.
 
 ## Incoming Calls
+
+While searching or after an unsuccessful search, you may see **Receive calls**. Group moderators can use it to enable invitations. In an unlinked channel, a server administrator can use it to create a **permanent group**. Orax provides an invite link for servers that want to join permanently.
 
 **Accept calls** lets your group receive invitations. It does **not** automatically connect you to the caller. Any member can click **Answer** in an invited channel. If the invitation has no button, follow its prompt to run `/call`.
 

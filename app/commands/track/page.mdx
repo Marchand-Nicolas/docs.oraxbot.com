@@ -20,13 +20,11 @@ Traces a synced message back to its original author and server. This is useful f
 
 ## What It Does
 
-1. You provide a message link to a synced message
-2. Orax looks up the message in its database
-3. Returns information about the original message:
-   - **Original author** — Username and user ID
-   - **Original server** — Server name
-   - **Original channel** — Channel name
-   - **Original message** — Content preview
+Paste a link to the original message or a mirrored copy. Orax replies privately with:
+
+- **Author** — The original username and user ID, with a profile link when available.
+- **Sent on** — The original server's name.
+- **Reactions** — When available, the people who [reacted](/features/reactions) across linked copies, grouped by emoji. Each person appears once per emoji. Long lists end with `...`.
 
 ## Example
 
@@ -35,12 +33,11 @@ Traces a synced message back to its original author and server. This is useful f
 ```
 
 **Bot response:**
-> 🔍 **Message Trace**
-> 
-> **Original author:** JohnDoe (ID: 123456789)
-> **Original server:** Server Alpha
-> **Original channel:** #general
-> **Sent at:** 2024-01-15 14:30:22 UTC
+> **Author:** JohnDoe (123456789)
+>
+> **Sent on:** Server Alpha
+>
+> **Reactions:** `:party:` @Alex, @Sam
 
 <Callout type="info">
   Tracking only works for messages sent within the last **30 days** (the data retention window).

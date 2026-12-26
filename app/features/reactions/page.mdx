@@ -1,31 +1,17 @@
 # Reactions
 
-import { Callout } from 'nextra/components'
-
-When a user adds a reaction to a message in a linked channel, Orax replicates that reaction on all mirrored copies of the message across every connected server.
+Orax syncs reactions between Discord and Fluxer by default. To turn this off for a group, open its **General** settings in the [dashboard](https://oraxbot.com/dashboard).
 
 ## How It Works
 
-1. A user adds a reaction (emoji) to a message in a linked channel
-2. Orax detects the reaction via Discord's `messageReactionAdd` event
-3. The bot looks up all mirrored copies of the message in the database
-4. The same reaction is added to each mirrored message via Discord's REST API
+React to the original message or any mirrored copy. Orax adds the same emoji to the other copies on your behalf. Several people can use the same emoji, but Orax adds it only once per copy. The count you see in your channel is **not** a group-wide total.
 
-## Supported Reactions
+If you remove your reaction, Orax keeps its own reaction while anyone else still uses that emoji on any copy. When the last person removes it, Orax removes its own reactions across the linked channels.
 
-- **Standard Unicode emojis** — ✅ Fully supported
-- **Custom Discord emojis** — ✅ Supported if the bot has access to the emoji in the target server
-
-<Callout type="warning">
-  If the bot doesn't have access to a custom emoji in a target server, the reaction will fail silently for that server. Standard Unicode emojis always work.
-</Callout>
-
-## Bidirectional Sync
-
-Reactions work **bidirectionally** — a reaction added on any mirrored copy of a message will be replicated to all other copies, including the original message.
+Use [`/track`](/commands/track) with a message link to see who reacted across servers, grouped by emoji.
 
 ## Limitations
 
-- Reactions only work within the **30-day retention window** for message mappings
-- Discord has rate limits on adding reactions, so very rapid reaction additions may be throttled
-- Reaction removal is **not** currently synced — removing a reaction on one copy does not remove it on others
+- Orax supports Unicode emoji and custom emoji it can use in the destination server.
+- [Message direction](/features/message-sync#message-direction) applies to reactions too. Orax does not relay new reactions from muted users or incoming-only channels, or send reactions to outgoing-only channels.
+- Sync requires a message mapping, which Orax keeps for **30 days**.

@@ -14,7 +14,7 @@ Message synchronization is Orax's core feature. When a user sends a message in a
    - Mentions are sanitized and mapped across servers
    - Custom emojis (`:!emoji_name:`) are resolved
    - Stickers are downloaded and converted if needed
-   - Attachments are validated (10MB limit per file)
+   - Orax checks each attachment's size before uploading it
 5. **Relay** — The transformed message is sent to all other linked channels via their respective webhooks
 6. **Mapping** — The original and mirrored message IDs are stored in the database for edit, delete, reaction, and thread sync
 
@@ -23,7 +23,7 @@ Message synchronization is Orax's core feature. When a user sends a message in a
 | Content Type | Details |
 |---|---|
 | **Text** | All text content including markdown, code blocks, and mentions |
-| **Attachments** | Images, videos, and files (up to 10MB each) |
+| **Attachments** | Files up to **20 MiB** each. For larger files, Orax shares the original HTTPS link when available and keeps spoiler links hidden. |
 | **Embeds** | Rich embeds, link previews, and bot embeds |
 | **Stickers** | All formats (PNG, APNG, GIF, Lottie) — converted to GIF when needed |
 | **Polls** | Native Discord polls and Fluxer `/poll` are relayed; votes are aggregated on expiry |
