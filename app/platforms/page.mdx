@@ -2,12 +2,13 @@
 
 import { Cards, Callout } from 'nextra/components'
 
-Orax is available on multiple platforms, so you can bridge conversations wherever your community lives. Discord and Fluxer share the full feature set (messages, reactions, threads, voice). Telegram currently relays **text** (plus `/setup_interserv_group` and `/giveaway`).
+Link two or more chats to **the same Orax group** to share messages across platforms. Choose your platform for setup instructions, commands and supported features.
 
 <Cards>
-  <Cards.Card title="Discord" href="https://discord.com/api/oauth2/authorize?client_id=812298057470967858&permissions=533113138256&scope=bot" />
+  <Cards.Card title="Discord" href="/platforms/discord" />
   <Cards.Card title="Fluxer" href="/platforms/fluxer" />
-  <Cards.Card title="Telegram" href="https://t.me/InterServerBot" />
+  <Cards.Card title="Telegram" href="/platforms/telegram" />
+  <Cards.Card title="Matrix" href="/platforms/matrix" />
 </Cards>
 
 ## Discord
@@ -48,14 +49,8 @@ Your bot token is stored encrypted. You can update the token or disconnect the i
 
 ## Telegram
 
-Telegram is supported by Orax, bringing the same cross-server bridging experience to your Telegram groups.
+Add [@InterServerBot](https://t.me/InterServerBot) to your [Telegram group](/platforms/telegram) and run `/link <group_link>` to relay **text messages**.
 
-1. Add Orax to your Telegram group via [@InterServerBot](https://t.me/InterServerBot).
-2. Run `/setup_interserv_group <group_link>` in the group to connect it to an interserv group.
+## Matrix
 
-Telegram currently relays **text** only. `/giveaway` is also available.
-
-<Callout type="info">
-  Channels on Discord, Fluxer, and Telegram can be linked to the same interserv group, letting
-  users on different platforms chat together seamlessly.
-</Callout>
+Invite `@oraxbot:oraxbot.com` to an [unencrypted Matrix room](/platforms/matrix) and send `!orax link <group_link>` to relay **text and attachments**.

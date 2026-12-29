@@ -1,0 +1,38 @@
+---
+title: "Connect a Matrix room to Orax"
+description: "Invite Orax to an unencrypted Matrix room, link it to a group and check which messages are shared."
+---
+
+# Matrix
+
+import { Callout, Steps } from 'nextra/components'
+
+Orax connects a Matrix room to other Matrix rooms, Discord or Fluxer channels, and Telegram groups. Everyone stays in their own chat app.
+
+<Callout type="warning">
+  Orax only joins **unencrypted rooms**. It does not accept direct chats or Matrix Spaces. If your room is encrypted, create a separate unencrypted room for the bridge and tell members where their messages will go.
+</Callout>
+
+## Connect a room
+
+<Steps>
+### Invite the bot
+
+Invite `@oraxbot:oraxbot.com` to the room. Once it joins, send `!orax help` to see the available commands.
+
+### Link the room
+
+As a **room administrator**, send `!orax link <group_link>` in the room. Replace `<group_link>` with the Orax invite URL or just the code at the end of it.
+
+Starting a new bridge? Run `!orax create-interserv-group Community Chat` first, then use the returned link here and in the other chat. Anyone who can read the message can see the invite, so only share it with people you trust.
+
+### Test both directions
+
+Run `!orax status`, then send a new text message. Ask someone in another linked chat to confirm they received it and send a message back.
+</Steps>
+
+## What gets shared
+
+Orax relays new text messages, emotes and attachments such as images, audio, video and files. Native reply references, reactions and edits are not synced. Deleting a message in Matrix does not remove its copies from other chats.
+
+To stop sharing new messages, a room administrator can send `!orax unlink` in the linked room.

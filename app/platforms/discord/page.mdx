@@ -1,0 +1,34 @@
+---
+title: "Connect a Discord channel to Orax"
+description: "Invite Orax, configure Discord channel permissions and link a channel to another server or chat platform."
+---
+
+# Discord
+
+import { Steps } from 'nextra/components'
+
+Use Orax to connect a Discord channel to another Discord server, a [Fluxer channel](/platforms/fluxer), a [Telegram group](/platforms/telegram) or a [Matrix room](/platforms/matrix).
+
+## Connect a channel
+
+<Steps>
+### Invite Orax
+
+[Invite Orax to Discord](https://discord.com/api/oauth2/authorize?client_id=812298057470967858&permissions=533113138256&scope=bot) and select your server. In the channel you want to share, give Orax **View Channel**, **Send Messages** and **Manage Webhooks**. Orax uses webhooks to display the original sender's name and avatar.
+
+### Link the channel
+
+You need **Administrator** to link a channel. Run `/link-channel` in the target channel and paste the group invite into the `link` option. If your server owns the group, you can leave the link blank and select the group instead.
+
+Starting from scratch? Run `/help`, choose **Start setup** → **Create a group**, then share the invite with the administrator of the other chat.
+
+### Verify the bridge
+
+Run `/channel-infos` to check which chats are connected. [Send a test message](/getting-started/first-message) and ask someone in another linked chat to respond.
+</Steps>
+
+## What gets shared
+
+Between Discord servers, Orax can sync [messages](/features/message-sync), [edits and deletions](/features/edit-delete-sync), [reactions](/features/reactions), [threads](/features/threads), [stickers](/features/stickers) and [native polls](/features/polls). When bridging to another platform, check its guide to see which features carry over.
+
+Use `/unlink-channel` to disconnect the current channel. To disconnect a different channel, specify it in the `channel` option.

@@ -1,4 +1,7 @@
 export default {
   'index': 'Overview',
-  'fluxer': 'Fluxer'
+  'discord': 'Discord',
+  'fluxer': 'Fluxer',
+  'telegram': 'Telegram',
+  'matrix': 'Matrix'
 }
