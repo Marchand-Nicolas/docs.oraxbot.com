@@ -1,6 +1,6 @@
 # Reactions
 
-Orax syncs reactions between Discord and Fluxer by default. To turn this off for a group, open its **General** settings in the [dashboard](https://oraxbot.com/dashboard).
+Orax syncs reactions across Discord, Fluxer and [Telegram](/platforms/telegram) by default. To turn this off for a group, open its **General** settings in the [dashboard](https://oraxbot.com/dashboard).
 
 ## How It Works
 
@@ -9,6 +9,12 @@ React to the original message or any mirrored copy. Orax adds the same emoji to 
 If you remove your reaction, Orax keeps its own reaction while anyone else still uses that emoji on any copy. When the last person removes it, Orax removes its own reactions across the linked channels.
 
 Use [`/track`](/commands/track) with a message link to see who reacted across servers, grouped by emoji.
+
+## Telegram
+
+Make Orax a **group administrator** so Telegram sends it reaction updates. Only standard emoji allowed in the chat sync. Custom emoji, paid reactions and anonymous reactions don't sync.
+
+Telegram lets a bot show **one reaction per message**. Each new reaction Orax adds replaces its previous one. When Orax receives a removal request, it clears its current reaction, even if the request was for an older emoji. It doesn't restore earlier reactions.
 
 ## Limitations
 

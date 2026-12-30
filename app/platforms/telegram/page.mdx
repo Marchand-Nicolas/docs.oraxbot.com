@@ -1,20 +1,24 @@
 ---
 title: "Connect a Telegram group to Orax"
-description: "Add Orax to a Telegram group and bridge text messages to Discord, Fluxer, Matrix or another Telegram group."
+description: "Link a Telegram group to Orax, relay messages and media, and enable emoji reactions."
 ---
 
 # Telegram
 
 import { Callout, Steps } from 'nextra/components'
 
-Orax relays **text messages** between your Telegram group and other chats linked to the same Orax group. Attachments and reactions do not sync. Messages from other chats appear under the bot's name, with the original sender's name before the text.
+Orax relays **messages, media and reactions** in both directions between your Telegram group and other linked chats. Messages from other chats appear under the bot's name, with the original sender's name in the text or caption.
 
 ## Connect a Telegram group
 
 <Steps>
 ### Add Orax
 
-Open [@InterServerBot](https://t.me/InterServerBot) and add it to your group. Make sure the bot can read and send messages. Run `/help` to check that it responds.
+Open [@InterServerBot](https://t.me/InterServerBot) and add it to your group. Allow it to read messages and send messages and media. Run `/help` to check that it responds.
+
+<Callout type="info">
+  To relay reactions **from Telegram**, make the bot a group administrator. Telegram lets Orax show only one [reaction per message](/features/reactions#telegram).
+</Callout>
 
 ### Link the group
 
@@ -26,6 +30,12 @@ If you don't have an invite yet, [create an Orax group](/getting-started/create-
 
 Run `/status`, then send a plain text message. Ask someone in another linked chat to send one back. If commands work but ordinary messages don't, check whether Telegram's group privacy settings allow the bot to read them.
 </Steps>
+
+## Media
+
+Send photos, videos, voice notes, audio, animations, stickers or documents **with or without a caption**. Orax relays Telegram stickers as files. The limit is **20 MiB per file**. If a file is too large, Orax still relays its caption.
+
+When a linked chat sends several attachments, Orax posts up to 10 as separate Telegram messages. The sender's name and text appear on the first attachment, or in a separate message if they exceed 1,024 characters.
 
 ## Commands
 
